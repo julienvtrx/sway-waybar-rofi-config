@@ -1,0 +1,74 @@
+* {
+  sky: #a1bfd3;
+  mist: #b1becd;
+  ice: #eef0f3;
+
+  font: "Noto Sans CJK JP 12";
+  background-color: transparent;
+  text-color: @mist;
+  margin: 0px;
+  padding: 0px;
+  spacing: 0px;
+}
+
+window {
+  location: center;
+  anchor: center;
+  width: 42em;
+  background-image: linear-gradient(to bottom, #193350e0, #161e2cf0);
+}
+
+mainbox {
+  children: [inputbar, listview];
+}
+
+inputbar {
+  children: [prompt, entry];
+  padding: 1em 1.4em;
+  spacing: 1em;
+  background-color: #0a0b1066;
+}
+
+prompt,
+entry {
+  vertical-align: 0.5;
+}
+
+prompt {
+  text-color: @sky;
+}
+
+entry {
+  text-color: @ice;
+  font: "Noto Serif CJK JP, Noto Serif JP, Shippori Mincho, serif 14";
+}
+
+listview {
+  lines: 8;
+  scrollbar: false;
+  padding: 0.5em;
+  spacing: 0.2em;
+}
+
+element {
+  children: [element-icon, element-text];
+  padding: 0.6em 1em;
+  spacing: 1em;
+  border: 0px 0px 0px 2px;
+  border-color: transparent;
+}
+
+element selected.normal {
+  text-color: @ice;
+  background-color: #a1bfd317;
+  border-color: @sky;
+}
+
+element-icon {
+  size: 1.6em;
+}
+
+element-text {
+  text-color: inherit;
+  vertical-align: 0.5;
+}
