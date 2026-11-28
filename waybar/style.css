@@ -1,0 +1,152 @@
+@define-color abyss #0a0b10;
+@define-color night #161e2c;
+@define-color navy  #193350;
+@define-color steel #567898;
+@define-color sky   #a1bfd3;
+@define-color mist  #b1becd;
+@define-color ice   #eef0f3;
+@define-color lip   #e394a0;
+@define-color ember #ff6e6c;
+
+* {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  background-image: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  font-family: "Noto Sans CJK JP", "Symbols Nerd Font", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+window#waybar {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, alpha(@navy, 0.88), alpha(@night, 0.94));
+  color: @mist;
+}
+
+label.module,
+box.module {
+  padding: 7px 14px;
+  color: @mist;
+  background-image: linear-gradient(to bottom, alpha(@sky, 0), alpha(@sky, 0.32), alpha(@sky, 0));
+  background-size: 1px 58%;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+.modules-left > widget:first-child > * {
+  background-image: none;
+}
+
+label.module:hover {
+  color: @ice;
+  background-color: alpha(@sky, 0.09);
+}
+
+#workspaces {
+  padding: 0;
+  background-image: none;
+}
+
+#workspaces button {
+  padding: 7px 12px;
+  color: @mist;
+  background-color: transparent;
+}
+
+#workspaces button.empty {
+  color: alpha(@mist, 0.6);
+}
+
+#workspaces button:hover {
+  color: @ice;
+  background-color: alpha(@sky, 0.09);
+}
+
+#workspaces button.active,
+#workspaces button.focused,
+#workspaces button.urgent {
+  background-size: 18px 2px;
+  background-position: 50% 88%;
+  background-repeat: no-repeat;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: @ice;
+  background-image: linear-gradient(to right, @sky, @sky);
+}
+
+#workspaces button.urgent {
+  color: @lip;
+  background-image: linear-gradient(to right, @lip, @lip);
+}
+
+#clock {
+  padding: 7px 19px 7px 22px;
+  color: @ice;
+  font-family: "Noto Serif CJK JP", "Noto Serif JP", "Shippori Mincho", "Noto Sans CJK JP", sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  background-image:
+    linear-gradient(to bottom, alpha(@sky, 0), alpha(@sky, 0.32), alpha(@sky, 0)),
+    linear-gradient(to bottom, alpha(@sky, 0), alpha(@sky, 0.32), alpha(@sky, 0));
+  background-size: 1px 58%, 1px 58%;
+  background-position: left center, right center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @sky;
+}
+
+#battery.warning:not(.charging),
+#cpu.warning,
+#memory.warning,
+#temperature.warning,
+#network.disconnected {
+  color: @lip;
+}
+
+#battery.critical:not(.charging),
+#cpu.critical,
+#memory.critical,
+#temperature.critical {
+  color: @ember;
+}
+
+#pulseaudio.muted,
+#wireplumber.muted {
+  color: alpha(@mist, 0.5);
+}
+
+tooltip,
+menu {
+  background-color: alpha(@abyss, 0.95);
+  border: 1px solid alpha(@steel, 0.6);
+  border-radius: 4px;
+}
+
+tooltip label {
+  padding: 4px 8px;
+  color: @ice;
+}
+
+menu {
+  padding: 4px;
+}
+
+menuitem {
+  padding: 6px 12px;
+  color: @mist;
+}
+
+menuitem:hover {
+  color: @ice;
+  background-color: alpha(@sky, 0.14);
+}
