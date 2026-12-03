@@ -16,8 +16,8 @@
         "sway/window"
     ],
     "modules-right": [
-        "pulseaudio",
-        "network",
+        "wireplumber",
+	"network",
         "cpu",
         "memory",
 	"custom/vram",
@@ -81,4 +81,9 @@
         },
         "on-click": "pavucontrol"
     },
+    "wireplumber": {
+        "format": "{volume}% ({node_name})",
+        "format-muted": "󰅶 ({node_name})",
+        "on-click": "pavucontrol"
+},
 }
