@@ -19,8 +19,8 @@ set $menu rofi -show  drun
 
 ### Output configuration
 output * bg /home/julien/Pictures/wallpaper/wallpaper_ps2_tifa.png fill
-output DP-1 mode 3440x1440@239.989Hz position 0,0
-output DP-2 mode 2560x1440@164.958Hz position 3440,0
+output DP-1 mode 3440x1440@239.989Hz position 2560,0
+output DP-2 mode 2560x1440@164.958Hz position 0,0
 
 ### Key bindings
 # Basics:
@@ -36,6 +36,9 @@ output DP-2 mode 2560x1440@164.958Hz position 3440,0
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
     # take screenshot super + shift + s
     bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+    #switch output audio
+    bindsym $mod+o exec bash -c 'S1="alsa_output.usb-Focusrite_Scarlett_Solo_USB_Y75EWX916073C7-00.Direct__Direct__sink"; S2="alsa_output.pci-0000_01_00.1.hdmi-stereo"; if [ "$(pactl get-default-sink)" = "$S1" ]; then pactl set-default-sink "$S2"; else pactl set-default-sink "$S1"; fi'
+
 # Moving around:
     # Move your focus around
     bindsym $mod+$left focus left
